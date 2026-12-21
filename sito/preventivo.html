@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Richiedi preventivo - Studio Meridiano</title>
+<meta name="description" content="Richiedi un preventivo personalizzato per consulenza strategica e digitale.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="brand">Studio <span class="accent">Meridiano</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="preventivo.html" class="active">Preventivo</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section" style="background:var(--bg-soft);">
+  <div class="container">
+    <div class="section-header" style="text-align:left;">
+      <h2>Richiedi un preventivo</h2>
+      <p>Raccontaci la tua realta e riceverai una proposta su misura, senza impegno.</p>
+    </div>
+    <div class="form-wrap">
+      <form id="form-preventivo" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" placeholder="Mario Rossi" required>
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="mario@azienda.it" required>
+          </div>
+          <div>
+            <label for="azienda">Azienda</label>
+            <input type="text" id="azienda" name="azienda" placeholder="Nome azienda (opzionale)">
+          </div>
+          <div>
+            <label for="servizio">Servizio di interesse *</label>
+            <select id="servizio" name="servizio" required>
+              <option value="">Seleziona...</option>
+              <option value="Analisi strategica">Analisi strategica</option>
+              <option value="Transformazione digitale">Transformazione digitale</option>
+              <option value="Affiancamento operativo">Affiancamento operativo</option>
+              <option value="Audit digitale">Audit digitale</option>
+            </select>
+          </div>
+          <div>
+            <label for="budget">Budget indicativo</label>
+            <select id="budget" name="budget">
+              <option value="">Non specificato</option>
+              <option value="fino a 5000">Fino a 5.000 €</option>
+              <option value="5000-10000">5.000 - 10.000 €</option>
+              <option value="10000-20000">10.000 - 20.000 €</option>
+              <option value="oltre 20000">Oltre 20.000 €</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid full">
+          <label for="messaggio">Note e obiettivi *</label>
+          <textarea id="messaggio" name="messaggio" placeholder="Cosa vorresti ottenere? Quali sono i tempi e le priorita?" required></textarea>
+          <span class="field-hint">I dati inviati vengono salvati sul server e gestiti nel rispetto della privacy.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:auto;">Richiedi preventivo</button>
+      </form>
+      <div id="form-esito"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Studio <span class="accent">Meridiano</span></div>
+        <div class="footer-desc">Consulenza strategica e digitale per imprese e professionisti.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Pagine</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li><a href="servizi.html">Servizi</a></li>
+          <li><a href="contatti.html">Contatti</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contatti</h4>
+        <ul>
+          <li>Milano, Italia</li>
+          <li>info@studiomeridiano.it</li>
+          <li>+39 02 000 0000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 Studio Meridiano - Tutti i diritti riservati.</div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+inviaForm("form-preventivo", "/api/preventivi", ["nome","email","azienda","servizio","budget","messaggio"], "form-esito",
+  "Grazie! La tua richiesta di preventivo è stata inviata. La esamineremo entro 24 ore.");
+</script>
+</body>
+</html>

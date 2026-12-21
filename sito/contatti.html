@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contatti - Studio Meridiano</title>
+<meta name="description" content="Contatta Studio Meridiano per una consulenza strategica e digitale senza impegno.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="index.html" class="brand">Studio <span class="accent">Meridiano</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="chi-siamo.html">Chi siamo</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="preventivo.html">Preventivo</a>
+      <a href="contatti.html" class="active">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container about-grid">
+    <div>
+      <h2>Scrivici</h2>
+      <p>Hai un progetto in mente o vuoi semplicemente maggiori informazioni? Compila il modulo: riceverai una risposta entro un giorno lavorativo.</p>
+      <p style="margin-top:1rem;"><strong>Sede:</strong> Milano, Italia<br>
+      <strong>Email:</strong> info@studiomeridiano.it<br>
+      <strong>Telefono:</strong> +39 02 000 0000</p>
+    </div>
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&q=80&auto=format&fit=crop" alt="Ufficio e contatto">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="form-wrap">
+      <h2>Invia un messaggio</h2>
+      <form id="form-contatto" novalidate>
+        <div class="form-grid">
+          <div>
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" placeholder="Mario Rossi" required>
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="mario@azienda.it" required>
+          </div>
+          <div>
+            <label for="telefono">Telefono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+39 333 000 0000">
+          </div>
+        </div>
+        <div class="form-grid full">
+          <label for="messaggio">Messaggio *</label>
+          <textarea id="messaggio" name="messaggio" placeholder="Raccontaci brevemente cosa ti serve..." required></textarea>
+          <span class="field-hint">I dati inviati vengono salvati sul server e gestiti nel rispetto della privacy.</span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:auto;">Invia messaggio</button>
+      </form>
+      <div id="form-esito"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Studio <span class="accent">Meridiano</span></div>
+        <div class="footer-desc">Consulenza strategica e digitale per imprese e professionisti.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Pagine</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-siamo.html">Chi siamo</a></li>
+          <li><a href="servizi.html">Servizi</a></li>
+          <li><a href="preventivo.html">Preventivo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contatti</h4>
+        <ul>
+          <li>Milano, Italia</li>
+          <li>info@studiomeridiano.it</li>
+          <li>+39 02 000 0000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 Studio Meridiano - Tutti i diritti riservati.</div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+inviaForm("form-contatto", "/api/contatti", ["nome","email","telefono","messaggio"], "form-esito",
+  "Grazie! Il tuo messaggio è stato inviato.");
+</script>
+</body>
+</html>
